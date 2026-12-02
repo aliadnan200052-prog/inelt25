@@ -44,10 +44,10 @@ const sNames = {
   "Conversation":"الحوار"
 };
 const sColors = {
-  "Reading Comprehension":"#7A2E63",
-  "Grammar":"#1F5E73",
-  "Functions":"#8A5A0E",
-  "Conversation":"#4A6B2F"
+  "Reading Comprehension":"#5134B0",
+  "Grammar":"#1B5E9E",
+  "Functions":"#8F5F11",
+  "Conversation":"#276F52"
 };
 const sIcons = {
   "Reading Comprehension":'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
@@ -144,9 +144,9 @@ async function loadHist() {
     const status = await ExamAPI.getStatus(); // { attempts_used, premium }
     const remaining = status.premium ? '∞' : Math.max(0, 2 - status.attempts_used);
     g.innerHTML =
-      `<div class="history-item"><div class="history-icon icon-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A6422" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="history-label">الحساب</div><div class="history-value en">${status.premium ? 'Premium' : 'Free'}</div></div></div>` +
-      `<div class="history-item"><div class="history-icon icon-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AD4A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.02"/></svg></div><div><div class="history-label">محاولات متبقية</div><div class="history-value en">${remaining}</div></div></div>` +
-      `<div class="history-item"><div class="history-icon icon-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B738F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div><div class="history-label">محاولات مستخدمة</div><div class="history-value en">${status.attempts_used}</div></div></div>`;
+      `<div class="history-item"><div class="history-icon icon-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5F22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="history-label">الحساب</div><div class="history-value en">${status.premium ? 'Premium' : 'Free'}</div></div></div>` +
+      `<div class="history-item"><div class="history-icon icon-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.02"/></svg></div><div><div class="history-label">محاولات متبقية</div><div class="history-value en">${remaining}</div></div></div>` +
+      `<div class="history-item"><div class="history-icon icon-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B6E8F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div><div class="history-label">محاولات مستخدمة</div><div class="history-value en">${status.attempts_used}</div></div></div>`;
   } catch (e) {
     g.innerHTML = '<div class="history-empty">تعذّر تحميل حالة الحساب</div>';
   }
