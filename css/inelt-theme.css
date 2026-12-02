@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   INELT · Design System v2 — "Quiet Academic"
+   INELT · Design System v3 — "Warm Clay"
    Shared design tokens + base + primitives for every page.
    Loaded BEFORE each page's own <style> block, so pages can refine
    anything here without fighting specificity.
@@ -12,75 +12,79 @@
    1. TOKENS — LIGHT (default)
    ─────────────────────────────────────────────────────────────────────── */
 :root {
-  /* ── Primary · sampled from the mockup ──
-     500 #488A70 is the mockup's brand green; 600 #377863 is its CTA fill
-     (white on #488A70 alone is 4.1:1, so buttons use 600). ── */
-  --green-50:  #EFF5EE;
-  --green-100: #E2EEE8;
-  --green-200: #C3DFD1;
-  --green-300: #80BC9A;
-  --green-400: #5FA285;
-  --green-500: #488A70;
-  --green-600: #377863;
-  --green-700: #2C6350;
-  --green-800: #234E40;
-  --green-900: #17362C;
+  /* ── Brand · terracotta ──
+     500 #C05621 is the brand clay; 600 #A6471A is the CTA fill, because
+     white on 500 is 4.5:1 exactly and on 600 it is 5.9:1. ── */
+  --clay-50:  #FDF1EA;
+  --clay-100: #FAE3D6;
+  --clay-200: #F3C6AE;
+  --clay-300: #E89C74;
+  --clay-400: #DC7540;
+  --clay-500: #C05621;
+  --clay-600: #A6471A;
+  --clay-700: #8A3A15;
+  --clay-800: #6E2F11;
+  --clay-900: #4A200C;
 
-  /* ── Neutrals · warm cream, matching the mockup's #FDF9F2 canvas ── */
+  /* ── Neutrals · warm sand, brown-leaning rather than grey ── */
   --n-0:   #FFFFFF;
-  --n-25:  #FEFCF7;
-  --n-50:  #FDF9F2;
-  --n-100: #F5F0E5;
-  --n-200: #E6E0D2;
-  --n-300: #C3BCAC;
-  --n-400: #9A9488;
-  --n-500: #6E6A60;
-  --n-600: #52504A;
-  --n-700: #3C3B36;
-  --n-800: #262A26;
-  --n-900: #1E2A24;
-  --n-950: #121A16;
+  --n-25:  #FFFCF9;
+  --n-50:  #FBF3EC;
+  --n-100: #F4E8DE;
+  --n-200: #E8D7C8;
+  --n-300: #C9B5A4;
+  --n-400: #A08B7B;
+  --n-500: #756153;
+  --n-600: #5A483C;
+  --n-700: #42332A;
+  --n-800: #35251C;
+  --n-900: #2A1B14;
+  --n-950: #19100B;
 
-  /* ── Pastel category tints, sampled from the mockup's cards ── */
-  --tint-green:  #EFF5EE;
-  --tint-purple: #F2EEF7;
-  --tint-blue:   #ECF4FB;
-  --tint-amber:  #FEF5E3;
-  --tint-cool:   #F1F5F9;
+  /* ── Category tints — one warm family, each paired with a section hue.
+     The names are slots the pages already reference, not descriptions of
+     the colour: --tint-blue is the grammar slot, whatever hue it holds. ── */
+  --tint-green:  #FBECE2;   /* brand, conversation */
+  --tint-purple: #F7EDF3;   /* reading    */
+  --tint-blue:   #E9F1F3;   /* grammar    */
+  --tint-amber:  #FBF0DB;   /* functions  */
+  --tint-cool:   #F3EEE9;
 
   /* ── Roles ── */
-  --primary:         var(--green-500);
-  --primary-strong:  var(--green-600);
-  --primary-deep:    var(--green-700);
-  --primary-soft:    var(--green-50);
-  --primary-dim:     rgba(72,138,112,.10);
-  --primary-border:  rgba(72,138,112,.26);
-  --primary-glow:    rgba(72,138,112,.22);
+  --primary:         var(--clay-500);
+  --primary-strong:  var(--clay-600);
+  --primary-deep:    var(--clay-700);
+  --primary-soft:    var(--clay-50);
+  --primary-dim:     rgba(192,86,33,.10);
+  --primary-border:  rgba(192,86,33,.26);
+  --primary-glow:    rgba(192,86,33,.22);
   --on-primary:      #FFFFFF;
 
-  --secondary:       #1B5E9E;
-  --secondary-dim:   rgba(27,94,158,.08);
-  --secondary-border:rgba(27,94,158,.20);
+  --secondary:       #6B2D5B;   /* plum — the cool counterweight to clay */
+  --secondary-dim:   rgba(107,45,91,.08);
+  --secondary-border:rgba(107,45,91,.20);
 
-  --accent:          #8F5F11;   /* gold — premium only, kept scarce (AA as text) */
-  --accent-bright:   #C9922E;   /* decorative fills/icons only, never small text */
-  --accent-dim:      rgba(180,121,28,.10);
-  --accent-border:   rgba(180,121,28,.26);
+  --accent:          #8A5A0E;   /* ochre — premium only, kept scarce (AA as text) */
+  --accent-bright:   #C98A2E;   /* decorative fills/icons only, never small text */
+  --accent-dim:      rgba(138,90,14,.10);
+  --accent-border:   rgba(138,90,14,.26);
 
-  /* ── Semantic ── */
-  --success:         #136A49;
-  --success-dim:     rgba(19,106,73,.09);
-  --success-border:  rgba(19,106,73,.24);
-  --danger:          #B02F46;
-  --danger-dim:      rgba(176,47,70,.08);
-  --danger-border:   rgba(176,47,70,.22);
-  --warn:            #8F5F11;
-  --warn-bright:     #C9922E;
-  --warn-dim:        rgba(180,121,28,.10);
-  --warn-border:     rgba(180,121,28,.26);
-  --info:            #2B6CB0;
-  --info-dim:        rgba(43,108,176,.08);
-  --info-border:     rgba(43,108,176,.22);
+  /* ── Semantic ──
+     Danger is pushed to crimson, away from the brand clay, so a wrong
+     answer can never read as a brand accent. ── */
+  --success:         #2F6B45;
+  --success-dim:     rgba(47,107,69,.09);
+  --success-border:  rgba(47,107,69,.24);
+  --danger:          #A3123A;
+  --danger-dim:      rgba(163,18,58,.08);
+  --danger-border:   rgba(163,18,58,.22);
+  --warn:            #8A5A0E;
+  --warn-bright:     #C98A2E;
+  --warn-dim:        rgba(138,90,14,.10);
+  --warn-border:     rgba(138,90,14,.26);
+  --info:            #1F5E73;
+  --info-dim:        rgba(31,94,115,.08);
+  --info-border:     rgba(31,94,115,.22);
 
   /* ── Surfaces ── */
   --surface-base:    var(--n-50);
@@ -88,41 +92,42 @@
   --surface-overlay: var(--n-25);
   --surface-high:    var(--n-100);
   --surface-sunken:  var(--n-100);
-  --surface-glass:   rgba(253,249,242,.86);
+  --surface-glass:   rgba(251,243,236,.86);
 
   /* ── Text ── */
-  --text-primary:   var(--n-900);
-  --text-secondary: var(--n-600);  /* 7.4:1 on paper */
-  --text-muted:     #6B6459;       /* AA at 12px on the cream canvas */
+  --text-primary:   var(--n-900);  /* 15.1:1 on sand */
+  --text-secondary: var(--n-600);  /* 7.9:1  on sand */
+  --text-muted:     #6E5A4B;       /* 5.9:1  on sand — AA at 12px */
   --text-inverse:   #FFFFFF;
-  --text-link:      var(--green-600);
+  --text-link:      var(--clay-600);
 
   /* ── Lines ── */
-  --border:        rgba(60,52,38,.10);
-  --border-strong: rgba(60,52,38,.17);
-  --focus-ring:    var(--green-500);
+  --border:        rgba(74,32,12,.11);
+  --border-strong: rgba(74,32,12,.18);
+  --focus-ring:    var(--clay-500);
 
-  /* ── Section hues (mirrors the 4 exam sections) ── */
-  --sec-reading:      #5134B0;   /* mockup "Reading"   — purple */
-  --sec-grammar:      #1B5E9E;   /* mockup "Grammar"   — blue   */
-  --sec-functions:    #8F5F11;   /* mockup "Writing"   — amber  */
-  --sec-conversation: #276F52;   /* mockup "Listening" — green  */
+  /* ── Section hues (mirrors the 4 exam sections) — earthy, but four
+     clearly separate hues, because students navigate by them. ── */
+  --sec-reading:      #7A2E63;   /* plum   */
+  --sec-grammar:      #1F5E73;   /* petrol */
+  --sec-functions:    #8A5A0E;   /* ochre  */
+  --sec-conversation: #4A6B2F;   /* olive  */
 
   /* ── Spacing scale (4px base) ── */
   --sp-1: 2px;   --sp-2: 4px;   --sp-3: 8px;   --sp-4: 12px;
   --sp-5: 16px;  --sp-6: 20px;  --sp-7: 24px;  --sp-8: 32px;
   --sp-9: 40px;  --sp-10: 48px; --sp-11: 64px; --sp-12: 80px;
 
-  /* ── Radius ── */
-  --r-xs: 8px;  --r-sm: 12px; --r-md: 16px;
-  --r-lg: 22px; --r-xl: 26px; --r-2xl: 34px; --r-pill: 999px;
+  /* ── Radius · softer and rounder than v2 ── */
+  --r-xs: 10px; --r-sm: 14px; --r-md: 18px;
+  --r-lg: 26px; --r-xl: 32px; --r-2xl: 40px; --r-pill: 999px;
 
-  /* ── Elevation ── */
-  --shadow-xs: 0 1px 2px rgba(60,52,38,.04);
-  --shadow-sm: 0 2px 6px rgba(60,52,38,.05), 0 1px 2px rgba(60,52,38,.03);
-  --shadow-md: 0 8px 20px rgba(60,52,38,.06), 0 2px 6px rgba(60,52,38,.03);
-  --shadow-lg: 0 18px 40px rgba(60,52,38,.08), 0 5px 14px rgba(60,52,38,.04);
-  --shadow-xl: 0 30px 70px rgba(60,52,38,.10), 0 10px 24px rgba(60,52,38,.05);
+  /* ── Elevation · warm-tinted, a touch deeper ── */
+  --shadow-xs: 0 1px 2px rgba(74,32,12,.06);
+  --shadow-sm: 0 2px 8px rgba(74,32,12,.07), 0 1px 2px rgba(74,32,12,.05);
+  --shadow-md: 0 10px 24px rgba(74,32,12,.09), 0 3px 8px rgba(74,32,12,.05);
+  --shadow-lg: 0 22px 46px rgba(74,32,12,.12), 0 6px 16px rgba(74,32,12,.06);
+  --shadow-xl: 0 34px 80px rgba(74,32,12,.15), 0 12px 28px rgba(74,32,12,.08);
 
   /* ── Motion ── */
   --ease:          cubic-bezier(.2,.8,.2,1);
@@ -152,70 +157,71 @@
 
 /* ───────────────────────────────────────────────────────────────────────
    2. TOKENS — DARK
-   Surfaces get their own ramp rather than an inversion; elevation comes
-   from hairlines + a faint accent glow, never black-on-black shadow.
+   Warm charcoal rather than neutral black, so the dark theme reads as the
+   same material at night. Surfaces get their own ramp rather than an
+   inversion; elevation comes from hairlines, never black-on-black shadow.
    ─────────────────────────────────────────────────────────────────────── */
 [data-theme="dark"] {
-  --primary:        #4DBE95;
-  --primary-strong: #3EA57F;
-  --primary-deep:   #2E8B69;
-  --primary-soft:   rgba(77,190,149,.10);
-  --primary-dim:    rgba(77,190,149,.13);
-  --primary-border: rgba(77,190,149,.30);
-  --primary-glow:   rgba(77,190,149,.22);
-  --on-primary:     #06211A;
+  --primary:        #E8905C;
+  --primary-strong: #DD7B44;
+  --primary-deep:   #C96A36;
+  --primary-soft:   rgba(232,144,92,.10);
+  --primary-dim:    rgba(232,144,92,.13);
+  --primary-border: rgba(232,144,92,.30);
+  --primary-glow:   rgba(232,144,92,.22);
+  --on-primary:     #2A1205;
 
-  --secondary:       #7FB3DE;
-  --secondary-dim:   rgba(127,179,222,.12);
-  --secondary-border:rgba(127,179,222,.28);
+  --secondary:       #D49BC4;
+  --secondary-dim:   rgba(212,155,196,.12);
+  --secondary-border:rgba(212,155,196,.28);
 
-  --accent:         #E0AC5A;
-  --accent-bright:  #E8BC74;
-  --accent-dim:     rgba(224,172,90,.12);
-  --accent-border:  rgba(224,172,90,.28);
+  --accent:         #E0B468;
+  --accent-bright:  #EBC888;
+  --accent-dim:     rgba(224,180,104,.12);
+  --accent-border:  rgba(224,180,104,.28);
 
-  --success:        #45C48F;
-  --success-dim:    rgba(69,196,143,.12);
-  --success-border: rgba(69,196,143,.28);
-  --danger:         #E88296;
-  --danger-dim:     rgba(232,130,150,.12);
-  --danger-border:  rgba(232,130,150,.26);
-  --warn:           #E0AC5A;
-  --warn-bright:    #E8BC74;
-  --warn-dim:       rgba(224,172,90,.12);
-  --warn-border:    rgba(224,172,90,.28);
-  --info:           #7FB3DE;
-  --info-dim:       rgba(127,179,222,.12);
-  --info-border:    rgba(127,179,222,.28);
+  --success:        #79C695;
+  --success-dim:    rgba(121,198,149,.12);
+  --success-border: rgba(121,198,149,.28);
+  --danger:         #F08BA3;
+  --danger-dim:     rgba(240,139,163,.12);
+  --danger-border:  rgba(240,139,163,.26);
+  --warn:           #E0B468;
+  --warn-bright:    #EBC888;
+  --warn-dim:       rgba(224,180,104,.12);
+  --warn-border:    rgba(224,180,104,.28);
+  --info:           #88C2D6;
+  --info-dim:       rgba(136,194,214,.12);
+  --info-border:    rgba(136,194,214,.28);
 
-  --surface-base:    #0D1310;
-  --surface-raised:  #141C18;
-  --surface-overlay: #1A2420;
-  --surface-high:    #222E28;
-  --surface-sunken:  #0A100D;
-  --surface-glass:   rgba(20,28,24,.82);
+  --surface-base:    #15100D;
+  --surface-raised:  #1F1814;
+  --surface-overlay: #272019;
+  --surface-high:    #332A22;
+  --surface-sunken:  #100C09;
+  --surface-glass:   rgba(31,24,20,.84);
 
-  --text-primary:   #E8EFEA;
-  --text-secondary: #9AAAA0;
-  --text-muted:     #8A9A90;   /* 6.4:1 on --surface-base, 4.8:1 on --surface-high */
-  --text-inverse:   #0D1310;
-  --text-link:      #6FD1AB;
+  --text-primary:   #F5EAE1;
+  --text-secondary: #B4A294;
+  --text-muted:     #A3907F;   /* 6.2:1 on --surface-base, 4.6:1 on --surface-high */
+  --text-inverse:   #15100D;
+  --text-link:      #F0A277;
 
-  --border:        rgba(255,255,255,.09);
-  --border-strong: rgba(255,255,255,.16);
-  --focus-ring:    #4DBE95;
+  --border:        rgba(255,240,230,.10);
+  --border-strong: rgba(255,240,230,.17);
+  --focus-ring:    #E8905C;
 
-  --sec-reading:      #B9A6F0;   /* purple */
-  --sec-grammar:      #8FC0E8;   /* blue   */
-  --sec-functions:    #E5B76A;   /* amber  */
-  --sec-conversation: #6FCBA3;   /* green  */
+  --sec-reading:      #D9A3C8;   /* plum   */
+  --sec-grammar:      #88C2D6;   /* petrol */
+  --sec-functions:    #E0B468;   /* ochre  */
+  --sec-conversation: #A7C780;   /* olive  */
 
-  /* Dark counterparts of the pastel category tints. */
-  --tint-green:  #1A2B22;
-  --tint-purple: #241F33;
-  --tint-blue:   #172533;
-  --tint-amber:  #2E2517;
-  --tint-cool:   #1E262B;
+  /* Dark counterparts of the category tints, in the same slots. */
+  --tint-green:  #2A1D15;
+  --tint-purple: #2B1D27;
+  --tint-blue:   #18262B;
+  --tint-amber:  #2E2415;
+  --tint-cool:   #241D18;
 
   --shadow-xs: 0 1px 2px rgba(0,0,0,.34);
   --shadow-sm: 0 1px 3px rgba(0,0,0,.40), 0 1px 2px rgba(0,0,0,.26);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="INELT — الاختبار الوطني العراقي للغة الإنكليزية. تدرّب على أسئلة حقيقية في القراءة والقواعد والوظائف اللغوية والحوار، وتتبّع نتائجك.">
-<meta name="theme-color" content="#488A70">
+<meta name="theme-color" content="#C05621">
 <title>INELT · Iraqi National English Exam</title>
 <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
@@ -153,29 +153,29 @@ body { background: var(--surface-base); }
    admin screens keep the tokens from css/inelt-theme.css untouched.
    ─────────────────────────────────────────────────────────────────────── */
 .page-confirm {
-  --d-paper:   #FBF8F2;
+  --d-paper:   #FBF3EC;
   --d-card:    #FFFFFF;
 
-  --g-900: #0E3A2A;
-  --g-800: #164C39;
-  --g-700: #1E6750;
-  --g-600: #2A8264;
-  --g-400: #6FC2A0;
-  --g-200: #A8DCC2;
-  --g-100: #E2EFE8;
+  --g-900: #4A200C;
+  --g-800: #6E2F11;
+  --g-700: #8A3A15;
+  --g-600: #A6471A;
+  --g-400: #DC7540;
+  --g-200: #F3C6AE;
+  --g-100: #FAE3D6;
 
-  --d-warm:   #8E6318;  --d-warm-tint:   #FAF0DE;
-  --d-violet: #4B3F93;  --d-violet-tint: #F1EDFB;
-  --d-blue:   #18547F;  --d-blue-tint:   #E9F1FB;
+  --d-warm:   #8A5A0E;  --d-warm-tint:   #FBF0DB;
+  --d-violet: #7A2E63;  --d-violet-tint: #F7EDF3;
+  --d-blue:   #1F5E73;  --d-blue-tint:   #E9F1F3;
 
-  --d-t1: #131F1A;
-  --d-t2: #515D56;   /* AA on paper, on white and on all three tints */
-  --d-t3: #616D67;
+  --d-t1: #2A1B14;
+  --d-t2: #5A483C;   /* AA on paper, on white and on all three tints */
+  --d-t3: #6E5A4B;
 
-  --d-artwash: #EDF5F0;   /* the halo behind the desk scene */
-  --d-hair: rgba(19,31,26,.07);
-  --d-sh:    0 1px 2px rgba(18,44,33,.04), 0 10px 24px -14px rgba(18,44,33,.2);
-  --d-sh-lg: 0 3px 6px rgba(13,40,29,.1),  0 26px 50px -22px rgba(13,40,29,.45);
+  --d-artwash: #FBECE2;   /* the halo behind the desk scene */
+  --d-hair: rgba(74,32,12,.09);
+  --d-sh:    0 1px 2px rgba(74,32,12,.05), 0 10px 24px -14px rgba(74,32,12,.22);
+  --d-sh-lg: 0 3px 6px rgba(74,32,12,.11),  0 26px 50px -22px rgba(74,32,12,.45);
 
   --d-gap: var(--sp-7);
 
@@ -188,19 +188,20 @@ body { background: var(--surface-base); }
     var(--d-paper);
 }
 [data-theme="dark"] .page-confirm {
-  --d-paper: #121A16;
-  --d-card:  #1A231E;
-  --g-100:   #1D3229;
-  --g-700:   #57C09B;
-  --g-800:   #3E9E7E;
-  --d-warm:   #E0AC5A;  --d-warm-tint:   #2C2416;
-  --d-violet: #B4A6EE;  --d-violet-tint: #221D31;
-  --d-blue:   #7FB4E6;  --d-blue-tint:   #16232F;
-  --d-t1: #E9F0EB;
-  --d-t2: #9BABA2;
-  --d-t3: #8B9B92;
-  --d-artwash: #1C2A23;
-  --d-hair: rgba(255,255,255,.08);
+  --d-paper: #15100D;
+  --d-card:  #1F1814;
+  --g-100:   #2A1D15;
+  --g-600:   #E8905C;
+  --g-700:   #E8905C;
+  --g-800:   #DD7B44;
+  --d-warm:   #E0B468;  --d-warm-tint:   #2E2415;
+  --d-violet: #D49BC4;  --d-violet-tint: #2B1D27;
+  --d-blue:   #88C2D6;  --d-blue-tint:   #18262B;
+  --d-t1: #F5EAE1;
+  --d-t2: #B4A294;
+  --d-t3: #A3907F;
+  --d-artwash: #2A1D15;
+  --d-hair: rgba(255,240,230,.09);
   --d-sh:    0 1px 2px rgba(0,0,0,.3), 0 10px 24px -14px rgba(0,0,0,.5);
   --d-sh-lg: 0 3px 6px rgba(0,0,0,.4),  0 26px 50px -22px rgba(0,0,0,.7);
   background: var(--d-paper);
@@ -224,7 +225,7 @@ body { background: var(--surface-base); }
   flex-shrink: 0;
   display: block;
   /* see .welcome-mark: the shadow follows the tile, not a circle */
-  filter: drop-shadow(0 3px 5px rgba(13,74,56,.4));
+  filter: drop-shadow(0 3px 5px rgba(154,58,10,.4));
 }
 .dash-brand-name {
   font-family: var(--font-en);
@@ -288,8 +289,8 @@ body { background: var(--surface-base); }
   padding: var(--sp-5);
   border-radius: 30px;
   background:
-    radial-gradient(76% 70% at 88% -6%, rgba(111,194,160,.3) 0%, transparent 60%),
-    linear-gradient(198deg, #1E6750 0%, #0E3A2A 100%);
+    radial-gradient(76% 70% at 88% -6%, rgba(213,145,110,.3) 0%, transparent 60%),
+    linear-gradient(198deg, #A94919 0%, #8D380E 100%);
   box-shadow: var(--d-sh-lg);
   overflow: hidden;
   color: #fff;
@@ -309,12 +310,12 @@ body { background: var(--surface-base); }
   border: 1px solid rgba(255,255,255,.18);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: #DFF2E8;
+  color: #F6E5DC;
 }
 .dash-eyebrow i {
   width: 6px; height: 6px; border-radius: 50%;
-  background: #6FC2A0;
-  box-shadow: 0 0 0 3px rgba(111,194,160,.25);
+  background: #D5916E;
+  box-shadow: 0 0 0 3px rgba(213,145,110,.25);
 }
 .dash-exam-t {
   /* the global h1..h6 rule sets a dark colour, so state it on the card */
@@ -329,7 +330,7 @@ body { background: var(--surface-base); }
   margin-top: 7px;
   font-size: var(--fs-xs);
   line-height: 1.7;
-  color: rgba(221,240,231,.82);
+  color: rgba(244,227,218,.82);
 }
 .dash-specs {
   position: relative; z-index: 2;
@@ -360,7 +361,7 @@ body { background: var(--surface-base); }
   display: block;
   margin-top: 5px;
   font-size: var(--fs-2xs);
-  color: rgba(214,235,224,.85);
+  color: rgba(239,221,212,.85);
 }
 .dash-exam-foot {
   position: relative; z-index: 2;
@@ -374,11 +375,11 @@ body { background: var(--surface-base); }
   background: rgba(255,255,255,.12);
   font-size: var(--fs-2xs);
   font-weight: 600;
-  color: #DFF2E8;
+  color: #F6E5DC;
   white-space: nowrap;
 }
 .dash-pass b { color: #fff; font-family: var(--font-en); }
-.dash-pass svg { width: 14px; height: 14px; color: #6FC2A0; flex-shrink: 0; }
+.dash-pass svg { width: 14px; height: 14px; color: #D5916E; flex-shrink: 0; }
 /* white on the green block: the highest-contrast button on the screen */
 .dash-cta {
   flex: 1;
@@ -387,8 +388,8 @@ body { background: var(--surface-base); }
   padding: 0 var(--sp-4);
   border: none; border-radius: var(--r-pill);
   background: #fff;
-  box-shadow: 0 8px 18px -8px rgba(5,25,17,.6);
-  color: #0E3A2A;
+  box-shadow: 0 8px 18px -8px rgba(122,46,8,.6);
+  color: #8D380E;
   font-family: inherit;
   font-size: var(--fs-md);
   font-weight: 700;
@@ -559,11 +560,11 @@ body.dash-moved .dash-block { animation: fade-in var(--dur-3) var(--ease) both; 
   margin-top: var(--d-gap);
   padding: var(--sp-5);
   border-radius: var(--r-lg);
-  background: linear-gradient(200deg, #EAF4FC 0%, #DCEBF8 100%);
+  background: linear-gradient(200deg, #EDF5F9 0%, #E0EEF4 100%);
   text-decoration: none;
   overflow: hidden;
 }
-[data-theme="dark"] .dash-tg { background: linear-gradient(200deg, #16283A 0%, #11202E 100%); }
+[data-theme="dark"] .dash-tg { background: linear-gradient(200deg, #162E3A 0%, #11242E 100%); }
 .dash-tg-art {
   position: absolute; z-index: 0;
   inset-inline-end: -14px; bottom: -14px;
@@ -575,9 +576,9 @@ body.dash-moved .dash-block { animation: fade-in var(--dur-3) var(--ease) both; 
   position: relative; z-index: 1;
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: #123A56;
+  color: #1A3D4E;
 }
-[data-theme="dark"] .dash-tg-t { color: #BEDCF2; }
+[data-theme="dark"] .dash-tg-t { color: #C4DEEC; }
 .dash-tg-go {
   position: relative; z-index: 1;
   margin-inline-start: auto;
@@ -586,9 +587,9 @@ body.dash-moved .dash-block { animation: fade-in var(--dur-3) var(--ease) both; 
   display: grid; place-items: center;
   border-radius: 50%;
   background: rgba(255,255,255,.75);
-  color: #18547F;
+  color: #265871;
 }
-[data-theme="dark"] .dash-tg-go { background: rgba(255,255,255,.1); color: #8FC3EA; }
+[data-theme="dark"] .dash-tg-go { background: rgba(255,255,255,.1); color: #9BC8DE; }
 .dash-tg-go svg { width: 15px; height: 15px; }
 
 /* ══════════ TAB BAR — fixed, so it never scrolls away ══════════ */
@@ -606,10 +607,10 @@ body.dash-moved .dash-block { animation: fade-in var(--dur-3) var(--ease) both; 
   backdrop-filter: blur(22px) saturate(1.5);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 2px 6px rgba(18,44,33,.06), 0 16px 34px -12px rgba(18,44,33,.3);
+  box-shadow: 0 2px 6px rgba(116,60,32,.06), 0 16px 34px -12px rgba(116,60,32,.3);
 }
 [data-theme="dark"] .dash-tabs {
-  background: rgba(26,35,30,.88);
+  background: rgba(89,69,59,.88);
   border-color: rgba(255,255,255,.1);
 }
 .dash-tab {
@@ -884,7 +885,7 @@ html { scroll-behavior: smooth; }
      no box behind it and the shadow comes off its alpha — same as
      .dash-brand-mark. It used to be four grey bars on a green square, which
      was a placeholder, not the brand. */
-  filter: drop-shadow(0 3px 5px rgba(13,74,56,.4));
+  filter: drop-shadow(0 3px 5px rgba(154,58,10,.4));
 }
 .exam-title {
   font-size: var(--fs-sm);
@@ -1325,7 +1326,7 @@ html { scroll-behavior: smooth; }
   display: grid;
   place-items: center;
   padding: var(--sp-5);
-  background: rgba(13,19,16,.58);
+  background: rgba(82,60,49,.58);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   animation: fade-in var(--dur-2) var(--ease) both;
@@ -1702,7 +1703,7 @@ html { scroll-behavior: smooth; }
 .icon-gold   { background: var(--warn-dim); }
 .icon-green  { background: var(--primary-dim); }
 .icon-blue   { background: var(--info-dim); }
-.icon-purple { background: rgba(109,78,134,.10); }
+.icon-purple { background: rgba(134,78,115,.10); }
 .history-label { font-size: var(--fs-2xs); color: var(--text-secondary); }
 .history-value { font-size: var(--fs-lg); font-weight: 700; color: var(--text-primary); }
 .history-empty { padding: var(--sp-6); text-align: center; font-size: var(--fs-sm); color: var(--text-muted); }
@@ -1805,8 +1806,8 @@ html { scroll-behavior: smooth; }
 <svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden">
   <defs>
     <linearGradient id="grad-ring" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2C6350"/>
-      <stop offset="100%" stop-color="#5FA285"/>
+      <stop offset="0%" stop-color="#995330"/>
+      <stop offset="100%" stop-color="#B78166"/>
     </linearGradient>
   </defs>
 </svg>
@@ -1854,30 +1855,30 @@ html { scroll-behavior: smooth; }
        from these, which is what makes them read as one set. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="gGreen" x1="0" y1="0" x2=".75" y2="1">
-    <stop offset="0" stop-color="#379973"/><stop offset="1" stop-color="#11402E"/>
+    <stop offset="0" stop-color="#CA612D"/><stop offset="1" stop-color="#8F3B11"/>
   </linearGradient>
   <linearGradient id="gGreenLite" x1="0" y1="0" x2=".7" y2="1">
-    <stop offset="0" stop-color="#7FCFAC"/><stop offset="1" stop-color="#2A8264"/>
+    <stop offset="0" stop-color="#E09D7C"/><stop offset="1" stop-color="#BB5522"/>
   </linearGradient>
   <linearGradient id="gPaper" x1="1" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFEFA"/><stop offset="1" stop-color="#E9E2D3"/>
+    <stop offset="0" stop-color="#FEFDFB"/><stop offset="1" stop-color="#E9E1D3"/>
   </linearGradient>
   <linearGradient id="gSand" x1="0" y1="0" x2=".7" y2="1">
-    <stop offset="0" stop-color="#F7EDD8"/><stop offset="1" stop-color="#DCC79C"/>
+    <stop offset="0" stop-color="#F7ECD8"/><stop offset="1" stop-color="#DCC59C"/>
   </linearGradient>
   <linearGradient id="gViolet" x1="0" y1="0" x2=".8" y2="1">
-    <stop offset="0" stop-color="#8676D6"/><stop offset="1" stop-color="#453A87"/>
+    <stop offset="0" stop-color="#C884B1"/><stop offset="1" stop-color="#7A2E63"/>
   </linearGradient>
   <linearGradient id="gBlue" x1="0" y1="0" x2=".8" y2="1">
-    <stop offset="0" stop-color="#6FB2E4"/><stop offset="1" stop-color="#1F6AA6"/>
+    <stop offset="0" stop-color="#7FB8D4"/><stop offset="1" stop-color="#317394"/>
   </linearGradient>
   <radialGradient id="gDrop" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#0A2418" stop-opacity=".34"/>
-    <stop offset="1" stop-color="#0A2418" stop-opacity="0"/>
+    <stop offset="0" stop-color="#7A3410" stop-opacity=".34"/>
+    <stop offset="1" stop-color="#7A3410" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="gDropSoft" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#0A2418" stop-opacity=".18"/>
-    <stop offset="1" stop-color="#0A2418" stop-opacity="0"/>
+    <stop offset="0" stop-color="#7A3410" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#7A3410" stop-opacity="0"/>
   </radialGradient>
 </defs></svg>
 
@@ -1911,9 +1912,9 @@ html { scroll-behavior: smooth; }
             <g>
               <path d="M150 96c-3-22 6-42 22-52 5 21-3 42-18 52z" fill="var(--g-200)"/>
               <path d="M150 96c-17-10-26-32-22-52 17 10 26 31 22 52z" fill="var(--g-400)"/>
-              <path d="M152 100c-2-26 2-46 10-60" stroke="#2A8264" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M152 100c-2-26 2-46 10-60" stroke="#BB5522" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M137 100h32l-4 22a6 6 0 0 1-6 5h-12a6 6 0 0 1-6-5z" fill="url(#gSand)"/>
-              <path d="M135 94h36a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4z" fill="#F3E6C9"/>
+              <path d="M135 94h36a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4z" fill="#F3E4C9"/>
               <path d="M137 100h16l-3 27h-3a6 6 0 0 1-6-5z" fill="#fff" fill-opacity=".38"/>
             </g>
 
@@ -1923,23 +1924,23 @@ html { scroll-behavior: smooth; }
             <!-- stacked books -->
             <g>
               <path d="M26 132h114a7 7 0 0 1 7 7v4a7 7 0 0 1-7 7H26a7 7 0 0 1-7-7v-4a7 7 0 0 1 7-7z" fill="url(#gSand)"/>
-              <path d="M19 142h128a7 7 0 0 1-7 8H26a7 7 0 0 1-7-8z" fill="#C9B489" fill-opacity=".45"/>
-              <rect x="19" y="132" width="9" height="18" rx="4.5" fill="#C6B084"/>
+              <path d="M19 142h128a7 7 0 0 1-7 8H26a7 7 0 0 1-7-8z" fill="#C9B289" fill-opacity=".45"/>
+              <rect x="19" y="132" width="9" height="18" rx="4.5" fill="#C6AE84"/>
             </g>
             <g>
               <path d="M34 116h102a7 7 0 0 1 7 7v5a7 7 0 0 1-7 7H34a7 7 0 0 1-7-7v-5a7 7 0 0 1 7-7z" fill="url(#gGreen)"/>
-              <rect x="27" y="116" width="9" height="19" rx="4.5" fill="#0C3223"/>
-              <path d="M48 126h70" stroke="#7FCFAC" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="27" y="116" width="9" height="19" rx="4.5" fill="#88360D"/>
+              <path d="M48 126h70" stroke="#E09D7C" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M34 116h102a7 7 0 0 1 7 7v1H27v-1a7 7 0 0 1 7-7z" fill="#fff" fill-opacity=".1"/>
             </g>
 
             <!-- open notebook on top -->
-            <path d="M84 62C67 52 46 51 30 56v50c16-5 37-4 54 7z" fill="#D8D0BE"/>
-            <path d="M84 62c17-10 38-11 54-6v50c-16-5-37-4-54 7z" fill="#E0D8C6"/>
+            <path d="M84 62C67 52 46 51 30 56v50c16-5 37-4 54 7z" fill="#D8CEBE"/>
+            <path d="M84 62c17-10 38-11 54-6v50c-16-5-37-4-54 7z" fill="#E0D6C6"/>
             <path d="M84 56C67 46 46 45 30 50v50c16-5 37-4 54 7z" fill="url(#gPaper)"/>
             <path d="M84 56c17-10 38-11 54-6v50c-16-5-37-4-54 7z" fill="url(#gPaper)"/>
-            <path d="M84 56v51" stroke="#B9B098" stroke-width="1.5"/>
-            <g stroke="#CFC7B2" stroke-width="2.4" stroke-linecap="round">
+            <path d="M84 56v51" stroke="#B9AD98" stroke-width="1.5"/>
+            <g stroke="#CFC4B2" stroke-width="2.4" stroke-linecap="round">
               <path d="M40 65l32 3M40 76l27 3M40 87l32 3"/>
               <path d="M96 68l32-3M96 79l27-3M96 90l32-3"/>
             </g>
@@ -1948,20 +1949,20 @@ html { scroll-behavior: smooth; }
             <!-- pencil resting across the notebook -->
             <g transform="rotate(-16 62 112)">
               <rect x="16" y="106" width="74" height="10" rx="5" fill="url(#gGreenLite)"/>
-              <rect x="16" y="106" width="20" height="10" rx="5" fill="#1E6750"/>
+              <rect x="16" y="106" width="20" height="10" rx="5" fill="#A94919"/>
               <rect x="42" y="106" width="4" height="10" fill="#fff" fill-opacity=".4"/>
-              <path d="M90 106h6l9 5-9 5h-6z" fill="#F0E4CA"/>
-              <path d="M102 109h3.4l1.6 2-1.6 2H102z" fill="#131F1A"/>
+              <path d="M90 106h6l9 5-9 5h-6z" fill="#F0E2CA"/>
+              <path d="M102 109h3.4l1.6 2-1.6 2H102z" fill="#5E3F30"/>
             </g>
 
             <!-- the A+ card, the one narrative beat -->
             <g transform="rotate(-9 34 34)">
               <ellipse cx="34" cy="60" rx="24" ry="5" fill="url(#gDropSoft)"/>
               <rect x="8"  y="8"  width="52" height="48" rx="13" fill="#FFFFFF"/>
-              <rect x="8.7" y="8.7" width="50.6" height="46.6" rx="12.3" stroke="#D5E7DD" stroke-width="1.4"/>
+              <rect x="8.7" y="8.7" width="50.6" height="46.6" rx="12.3" stroke="#EBDBD3" stroke-width="1.4"/>
               <rect x="8"  y="8"  width="52" height="16" rx="13" fill="var(--g-100)"/>
               <text x="34" y="46" text-anchor="middle" font-family="Inter, sans-serif"
-                    font-size="20" font-weight="700" fill="#1E6750">A+</text>
+                    font-size="20" font-weight="700" fill="#A94919">A+</text>
             </g>
           </svg>
       <div class="dash-greet-copy">
@@ -1973,13 +1974,13 @@ html { scroll-behavior: smooth; }
     <section data-view="home" class="dash-block dash-exam">
       <svg class="dash-exam-art" viewBox="0 0 130 124" fill="none" aria-hidden="true">
             <circle cx="66" cy="50" r="46" fill="#fff" fill-opacity=".06"/>
-            <ellipse cx="64" cy="112" rx="50" ry="8" fill="#04170F" fill-opacity=".28"/>
+            <ellipse cx="64" cy="112" rx="50" ry="8" fill="#782D08" fill-opacity=".28"/>
 
             <g transform="rotate(-5 60 54)">
-              <rect x="26" y="8"  width="70" height="90" rx="11" fill="#F4F9F6"/>
+              <rect x="26" y="8"  width="70" height="90" rx="11" fill="#F9F3F1"/>
               <rect x="26" y="8"  width="70" height="90" rx="11" fill="url(#gPaper)" fill-opacity=".5"/>
-              <rect x="47" y="2"  width="28" height="12" rx="6" fill="#B9D6C7"/>
-              <g fill="#2A8264">
+              <rect x="47" y="2"  width="28" height="12" rx="6" fill="#DDC4B8"/>
+              <g fill="#BB5522">
                 <rect x="37" y="28" width="12" height="12" rx="3.6"/>
                 <rect x="37" y="48" width="12" height="12" rx="3.6"/>
                 <rect x="37" y="68" width="12" height="12" rx="3.6"/>
@@ -1989,7 +1990,7 @@ html { scroll-behavior: smooth; }
                 <polyline points="39.9,53.8 42.5,56.6 46.5,51.4"/>
                 <polyline points="39.9,73.8 42.5,76.6 46.5,71.4"/>
               </g>
-              <g fill="#CFDED6">
+              <g fill="#E2D5CE">
                 <rect x="55" y="31" width="32" height="5" rx="2.5"/>
                 <rect x="55" y="51" width="26" height="5" rx="2.5"/>
                 <rect x="55" y="71" width="30" height="5" rx="2.5"/>
@@ -1998,12 +1999,12 @@ html { scroll-behavior: smooth; }
             </g>
 
             <g>
-              <rect x="88" y="52" width="8" height="9" rx="2.6" fill="#0E3A2A"/>
-              <circle cx="92" cy="86" r="27" fill="#0E3A2A"/>
-              <circle cx="92" cy="86" r="23" fill="#FBFDFC"/>
-              <circle cx="92" cy="86" r="17" fill="#E2EFE8"/>
-              <path d="M92 86V72M92 86l9 6" stroke="#1E6750" stroke-width="3.6" stroke-linecap="round"/>
-              <circle cx="92" cy="86" r="2.6" fill="#0E3A2A"/>
+              <rect x="88" y="52" width="8" height="9" rx="2.6" fill="#8D380E"/>
+              <circle cx="92" cy="86" r="27" fill="#8D380E"/>
+              <circle cx="92" cy="86" r="23" fill="#F9F3F0"/>
+              <circle cx="92" cy="86" r="17" fill="#F2E6E0"/>
+              <path d="M92 86V72M92 86l9 6" stroke="#A94919" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="92" cy="86" r="2.6" fill="#8D380E"/>
             </g>
           </svg>
       <div class="dash-exam-head">
@@ -2065,16 +2066,16 @@ html { scroll-behavior: smooth; }
           <ellipse cx="26" cy="46" rx="18" ry="3.4" fill="url(#gDropSoft)"/>
           <rect x="8"  y="8"  width="32" height="36" rx="8" fill="url(#gBlue)"/>
           <rect x="11" y="11" width="26" height="30" rx="6" fill="#FFFFFF"/>
-          <g fill="#C9DEF4">
+          <g fill="#CEE4EF">
             <rect x="15" y="17" width="18" height="3" rx="1.5"/>
             <rect x="15" y="24" width="13" height="3" rx="1.5"/>
             <rect x="15" y="31" width="16" height="3" rx="1.5"/>
           </g>
           <g transform="rotate(38 34 30)">
-            <rect x="27" y="18" width="7" height="24" rx="3.5" fill="#18547F"/>
-            <rect x="27" y="18" width="7" height="6"  rx="3.5" fill="#6FB2E4"/>
-            <path d="M27 42h7l-3.5 7z" fill="#F0E4CA"/>
-            <path d="M29.3 47h2.4l-1.2 2.4z" fill="#131F1A"/>
+            <rect x="27" y="18" width="7" height="24" rx="3.5" fill="#265871"/>
+            <rect x="27" y="18" width="7" height="6"  rx="3.5" fill="#7FB8D4"/>
+            <path d="M27 42h7l-3.5 7z" fill="#F0E2CA"/>
+            <path d="M29.3 47h2.4l-1.2 2.4z" fill="#5E3F30"/>
           </g>
         </svg>
         <div class="dash-tile-name">القواعد</div>
@@ -2087,18 +2088,18 @@ html { scroll-behavior: smooth; }
         <svg class="dash-tile-art" viewBox="0 0 52 52" fill="none" aria-hidden="true">
           <ellipse cx="26" cy="46" rx="19" ry="3.4" fill="url(#gDropSoft)"/>
           <path d="M26 17c-6-4-13-4-19-2v23c6-2 13-2 19 2z" fill="url(#gViolet)"/>
-          <path d="M26 17c6-4 13-4 19-2v23c-6-2-13-2-19 2z" fill="#6C5CC4"/>
+          <path d="M26 17c6-4 13-4 19-2v23c-6-2-13-2-19 2z" fill="#5CA1C4"/>
           <path d="M26 14c-6-4-13-4-19-2v23c6-2 13-2 19 2z" fill="#FFFEFC"/>
-          <path d="M26 14c6-4 13-4 19-2v23c-6-2-13-2-19 2z" fill="#F6F3FE"/>
-          <path d="M26 14v23" stroke="#D9D0F3" stroke-width="1.4"/>
-          <g stroke="#D9D0F3" stroke-width="2" stroke-linecap="round">
+          <path d="M26 14c6-4 13-4 19-2v23c-6-2-13-2-19 2z" fill="#FBF6F9"/>
+          <path d="M26 14v23" stroke="#EDD6E5" stroke-width="1.4"/>
+          <g stroke="#EDD6E5" stroke-width="2" stroke-linecap="round">
             <path d="M12 20l9 1M12 26l7 1"/>
             <path d="M31 21l9-1M31 27l7-1"/>
           </g>
           <g transform="rotate(12 34 30)">
             <circle cx="34" cy="28" r="9.5" fill="#FFFFFF" fill-opacity=".62"/>
-            <circle cx="34" cy="28" r="9.5" stroke="#4B3F93" stroke-width="3"/>
-            <path d="M41 35l6 6" stroke="#4B3F93" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="34" cy="28" r="9.5" stroke="#3F7793" stroke-width="3"/>
+            <path d="M41 35l6 6" stroke="#3F7793" stroke-width="4" stroke-linecap="round"/>
           </g>
         </svg>
         <div class="dash-tile-name">القطع الخارجية</div>
@@ -2116,8 +2117,8 @@ html { scroll-behavior: smooth; }
             <rect x="15" y="24" width="14" height="3.4" rx="1.7"/>
           </g>
           <path d="M26 24h14a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-1v5l-6-5h-7a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6z" fill="#FFFFFF"/>
-          <path d="M26 24h14a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-1v5l-6-5h-7a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6z" stroke="#EFD9AE" stroke-width="1.6"/>
-          <path d="M29 33.6l3.2 3.2 6.4-7" stroke="#8E6318" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 24h14a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-1v5l-6-5h-7a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6z" stroke="#EFD7AE" stroke-width="1.6"/>
+          <path d="M29 33.6l3.2 3.2 6.4-7" stroke="#8D6219" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="dash-tile-name">الوظائف اللغوية</div>
         <div class="dash-tile-en">Functions</div>
@@ -2134,9 +2135,9 @@ html { scroll-behavior: smooth; }
           </g>
           <rect x="16" y="6" width="17" height="26" rx="8.5" fill="url(#gGreen)"/>
           <rect x="19" y="9" width="5"  height="14" rx="2.5" fill="#fff" fill-opacity=".3"/>
-          <path d="M12 26v2a12.5 12.5 0 0 0 25 0v-2" stroke="#1E6750" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-          <path d="M24.5 40v5" stroke="#1E6750" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18 45h13" stroke="#1E6750" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12 26v2a12.5 12.5 0 0 0 25 0v-2" stroke="#A94919" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M24.5 40v5" stroke="#A94919" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 45h13" stroke="#A94919" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
         <div class="dash-tile-name">الحوار</div>
         <div class="dash-tile-en">Conversation</div>
@@ -2154,18 +2155,18 @@ html { scroll-behavior: smooth; }
       <a class="dash-res dash-res-l" href="/learn">
         <svg class="dash-res-art" viewBox="0 0 150 72" fill="none" aria-hidden="true">
           <ellipse cx="76" cy="66" rx="48" ry="5" fill="url(#gDropSoft)"/>
-          <path d="M26 56V16a6 6 0 0 1 6-6h40a8 8 0 0 1 8 8v44a6 6 0 0 0-6-6H32a6 6 0 0 1-6-6z" fill="#BFE0CE"/>
+          <path d="M26 56V16a6 6 0 0 1 6-6h40a8 8 0 0 1 8 8v44a6 6 0 0 0-6-6H32a6 6 0 0 1-6-6z" fill="#E7CABC"/>
           <path d="M124 56V16a6 6 0 0 0-6-6H78a8 8 0 0 0-8 8v44a6 6 0 0 1 6-6h42a6 6 0 0 0 6-6z" fill="url(#gGreenLite)"/>
-          <path d="M75 18v44" stroke="#4F8F6F" stroke-width="2.6" stroke-linecap="round"/>
-          <g fill="#4F8F6F" fill-opacity=".34">
+          <path d="M75 18v44" stroke="#B27150" stroke-width="2.6" stroke-linecap="round"/>
+          <g fill="#B27150" fill-opacity=".34">
             <rect x="36" y="24" width="30" height="4" rx="2"/>
             <rect x="36" y="33" width="22" height="4" rx="2"/>
             <rect x="84" y="24" width="30" height="4" rx="2"/>
             <rect x="84" y="33" width="26" height="4" rx="2"/>
           </g>
           <circle cx="112" cy="50" r="13" fill="#fff"/>
-          <circle cx="112" cy="50" r="13" fill="#EAF5EF"/>
-          <path d="m106.5 50 4 4 7.5-7.5" stroke="#2F7A57" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="112" cy="50" r="13" fill="#F7EDE8"/>
+          <path d="m106.5 50 4 4 7.5-7.5" stroke="#AF582C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="dash-res-name">المسار</div>
         <div class="dash-res-desc">قواعد ومفردات بجلسات قصيرة</div>
@@ -2175,19 +2176,19 @@ html { scroll-behavior: smooth; }
       <div class="dash-res dash-res-v">
         <svg class="dash-res-art" viewBox="0 0 150 72" fill="none" aria-hidden="true">
           <ellipse cx="76" cy="66" rx="52" ry="5" fill="url(#gDropSoft)"/>
-          <rect x="26" y="12" width="104" height="48" rx="12" fill="#C0B4EC"/>
+          <rect x="26" y="12" width="104" height="48" rx="12" fill="#E2BED6"/>
           <rect x="18" y="6"  width="110" height="52" rx="13" fill="url(#gViolet)"/>
           <rect x="18" y="6"  width="110" height="10" rx="13" fill="#fff" fill-opacity=".12"/>
           <g opacity=".55">
-            <rect x="30" y="38" width="4.5" height="10" rx="2.2" fill="#E5DEFA"/>
-            <rect x="38" y="31" width="4.5" height="17" rx="2.2" fill="#E5DEFA"/>
-            <rect x="46" y="36" width="4.5" height="12" rx="2.2" fill="#E5DEFA"/>
-            <rect x="54" y="27" width="4.5" height="21" rx="2.2" fill="#E5DEFA"/>
-            <rect x="62" y="34" width="4.5" height="14" rx="2.2" fill="#E5DEFA"/>
+            <rect x="30" y="38" width="4.5" height="10" rx="2.2" fill="#F3E5EE"/>
+            <rect x="38" y="31" width="4.5" height="17" rx="2.2" fill="#F3E5EE"/>
+            <rect x="46" y="36" width="4.5" height="12" rx="2.2" fill="#F3E5EE"/>
+            <rect x="54" y="27" width="4.5" height="21" rx="2.2" fill="#F3E5EE"/>
+            <rect x="62" y="34" width="4.5" height="14" rx="2.2" fill="#F3E5EE"/>
           </g>
           <circle cx="99" cy="31" r="17" fill="#fff"/>
-          <circle cx="99" cy="31" r="17" fill="#F6F3FE"/>
-          <path d="M94.5 23 108 31l-13.5 8z" fill="#4B3F93"/>
+          <circle cx="99" cy="31" r="17" fill="#FBF6F9"/>
+          <path d="M94.5 23 108 31l-13.5 8z" fill="#3F7793"/>
         </svg>
         <div class="dash-res-name">المحاضرات</div>
         <div class="dash-res-desc">شروحات مصوّرة لكل قسم</div>
@@ -2197,14 +2198,14 @@ html { scroll-behavior: smooth; }
       <div class="dash-res dash-res-p">
         <svg class="dash-res-art" viewBox="0 0 150 72" fill="none" aria-hidden="true">
           <ellipse cx="76" cy="66" rx="46" ry="5" fill="url(#gDropSoft)"/>
-          <rect x="48" y="10" width="64" height="52" rx="10" fill="#E3CFA6" transform="rotate(9 80 36)"/>
+          <rect x="48" y="10" width="64" height="52" rx="10" fill="#E3CDA6" transform="rotate(9 80 36)"/>
           <rect x="38" y="8"  width="64" height="52" rx="10" fill="url(#gSand)" transform="rotate(-4 70 34)"/>
-          <rect x="36" y="6"  width="66" height="54" rx="10" fill="#FFFEFA"/>
-          <path d="M86 6h16v16z" fill="#F3E7CE"/>
-          <path d="M86 6v16h16" stroke="#E0CCA6" stroke-width="1.5" stroke-linejoin="round"/>
-          <rect x="36.8" y="6.8" width="64.4" height="52.4" rx="9.2" stroke="#E6D4B2" stroke-width="1.5"/>
-          <rect x="45" y="18" width="24" height="5" rx="2.5" fill="#8E6318" fill-opacity=".5"/>
-          <g fill="#8E6318" fill-opacity=".26">
+          <rect x="36" y="6"  width="66" height="54" rx="10" fill="#FEFDFB"/>
+          <path d="M86 6h16v16z" fill="#F3E5CE"/>
+          <path d="M86 6v16h16" stroke="#E0CBA6" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="36.8" y="6.8" width="64.4" height="52.4" rx="9.2" stroke="#E6D3B2" stroke-width="1.5"/>
+          <rect x="45" y="18" width="24" height="5" rx="2.5" fill="#8D6219" fill-opacity=".5"/>
+          <g fill="#8D6219" fill-opacity=".26">
             <rect x="45" y="30" width="46" height="4.4" rx="2.2"/>
             <rect x="45" y="39" width="36" height="4.4" rx="2.2"/>
             <rect x="45" y="48" width="42" height="4.4" rx="2.2"/>
@@ -2220,12 +2221,12 @@ html { scroll-behavior: smooth; }
 
     <a data-view="home" class="dash-block dash-tg" href="https://t.me/inelt25" target="_blank" rel="noopener noreferrer">
       <svg class="dash-tg-art" viewBox="0 0 110 76" fill="none" aria-hidden="true">
-            <path d="M4 60c14 2 26-4 34-16" stroke="#8CC0E4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/>
-            <path d="M12 72c18-2 32-12 40-28" stroke="#8CC0E4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7" opacity=".6"/>
-            <ellipse cx="66" cy="60" rx="30" ry="5" fill="#1C5D95" fill-opacity=".12"/>
-            <path d="M96 10 44 36l16 6z" fill="#8FC9EC"/>
+            <path d="M4 60c14 2 26-4 34-16" stroke="#95C4DC" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/>
+            <path d="M12 72c18-2 32-12 40-28" stroke="#95C4DC" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7" opacity=".6"/>
+            <ellipse cx="66" cy="60" rx="30" ry="5" fill="#2C6785" fill-opacity=".12"/>
+            <path d="M96 10 44 36l16 6z" fill="#9DC8DE"/>
             <path d="M96 10 60 42l2 18 8-12 18 8z" fill="url(#gBlue)"/>
-            <path d="M60 42v18l8-12z" fill="#175584"/>
+            <path d="M60 42v18l8-12z" fill="#275A74"/>
           </svg>
       <div class="dash-tg-t">قناة INELT على التلغرام</div>
       <span class="dash-tg-go">
