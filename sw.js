@@ -14,7 +14,7 @@
    Bump CACHE_VERSION whenever the cached shell changes.
    ═══════════════════════════════════════════════════════════════════════ */
 
-const CACHE_VERSION = 'inelt-v38';
+const CACHE_VERSION = 'inelt-v39';
 const SHELL = [
   '/welcome',
   '/login',

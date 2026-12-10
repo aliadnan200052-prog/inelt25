@@ -1599,15 +1599,73 @@ html { scroll-behavior: smooth; }
    Sits under the result, after the student has seen the score. It asks
    for one tap; the note and the send button only appear once a star is
    chosen, so nobody is faced with an empty form. */
-.fb-card {
-  margin-top: var(--sp-6);
-  padding: var(--sp-5);
-  border-radius: var(--r-lg);
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-xs);
-  text-align: center;
+/* The sheet follows the «ثبّت التطبيق» pattern already in the theme:
+   a scrim, a panel docked to the bottom edge on a phone, a centred box
+   from 640px up. Its own keyframes rather than borrowing that
+   component's, so changing one never silently moves the other. */
+.fb-wrap.hidden { display: none; }
+.fb-scrim {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(14, 24, 20, .5);
+  animation: fade-in var(--dur-2) var(--ease) both;
 }
+.fb-sheet {
+  direction: rtl;
+  position: fixed; z-index: 121;
+  inset-inline: 0; bottom: 0;
+  max-height: 88vh; overflow-y: auto;
+  padding: var(--sp-7) var(--sp-6) calc(var(--sp-7) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--surface-base);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: fb-up var(--dur-3) var(--ease-entrance) both;
+}
+@keyframes fb-up { from { transform: translateY(100%) } to { transform: none } }
+@media (min-width: 640px) {
+  /* Physical left + translate, as the install sheet does: inset-inline
+     here would need the translate to flip sign per direction. */
+  .fb-sheet {
+    inset-inline: auto; left: 50%;
+    top: 50%; bottom: auto;
+    width: min(420px, calc(100vw - 2 * var(--sp-6)));
+    transform: translate(-50%, -50%);
+    border-radius: var(--r-xl);
+    animation: fb-fade var(--dur-3) var(--ease-entrance) both;
+  }
+  @keyframes fb-fade { from { opacity: 0 } to { opacity: 1 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-sheet, .fb-scrim { animation: none; }
+}
+.fb-x {
+  position: absolute; z-index: 1;
+  /* End side, which is the left in RTL — the same corner the «ثبّت
+     التطبيق» sheet closes from, so the gesture is learned once. */
+  top: var(--sp-4); inset-inline-end: var(--sp-4);
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--surface-high);
+  color: var(--text-secondary);
+}
+.fb-x svg { width: 16px; height: 16px; }
+.fb-x:hover { color: var(--text-primary); }
+
+/* «قيّم تجربتك» — the way back for anyone who closed the sheet. */
+.fb-reopen {
+  display: block;
+  margin: var(--sp-5) auto 0;
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  font-family: inherit;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+.fb-reopen:hover { background: var(--primary-dim); }
 .fb-t { font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); }
 .fb-s { margin-top: 4px; font-size: var(--fs-2xs); color: var(--text-secondary); }
 .fb-stars {
@@ -1629,8 +1687,8 @@ html { scroll-behavior: smooth; }
   margin-top: var(--sp-4);
   padding: var(--sp-4);
   border-radius: var(--r-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-base);
+  border: 1px solid var(--primary-border);
+  background: var(--surface-raised);
   color: var(--text-primary);
   font-family: var(--font-ar);
   font-size: var(--fs-xs);
@@ -1651,8 +1709,8 @@ html { scroll-behavior: smooth; }
 .fb-edit {
   padding: 5px 12px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--border);
-  background: var(--surface-base);
+  border: 1px solid var(--primary-border);
+  background: var(--surface-raised);
   font-size: var(--fs-2xs);
   font-weight: 700;
   color: var(--text-secondary);
@@ -2520,20 +2578,37 @@ html { scroll-behavior: smooth; }
         </button>
       </div>
 
-      <!-- تقييم التجربة — hidden until the database answers; see js/page/exam.js -->
-      <div class="fb-card hidden" id="fbCard">
-        <div class="fb-t">كيف كانت تجربتك؟</div>
-        <div class="fb-s">رأيك يحسّن التطبيق لمن بعدك</div>
-        <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="تقييم التجربة"></div>
-        <div id="fbForm" class="hidden">
-          <textarea id="fbNote" class="fb-note" rows="2" maxlength="1000"
-                    placeholder="ملاحظتك (اختياري)"></textarea>
-          <button type="button" class="btn btn-primary fb-send" id="fbSend">أرسل التقييم</button>
-        </div>
-        <div id="fbThanks" class="fb-thanks hidden"></div>
-        <div id="fbMsg" class="fb-msg hidden"></div>
-      </div>
+      <!-- shown only to someone who closed the sheet without rating -->
+      <button type="button" class="fb-reopen hidden" id="fbReopen">قيّم تجربتك</button>
     </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     تقييم التجربة — a sheet, not a block in the page
+     ════════════════════════════════
+     It rises a couple of seconds after the result, because a card below
+     the fold is a card nobody answers: on a 390×844 phone the score and
+     its four stat cards already fill 922px. Closing it or rating hides
+     it for good on this device; «قيّم تجربتك» under the buttons brings
+     it back for anyone who closed it by mistake. -->
+<div class="fb-wrap hidden" id="fbWrap" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="fb-scrim" data-fb-close="1"></div>
+  <div class="fb-sheet">
+    <button type="button" class="fb-x" id="fbClose" data-fb-close="1" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="fb-t" id="fbTitle">كيف كانت تجربتك؟</div>
+    <div class="fb-s">رأيك يحسّن التطبيق لمن بعدك</div>
+    <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="تقييم التجربة"></div>
+    <div id="fbForm" class="hidden">
+      <textarea id="fbNote" class="fb-note" rows="2" maxlength="1000"
+                placeholder="ملاحظتك (اختياري)"></textarea>
+      <button type="button" class="btn btn-primary fb-send" id="fbSend">أرسل التقييم</button>
+    </div>
+    <div id="fbThanks" class="fb-thanks hidden"></div>
+    <div id="fbMsg" class="fb-msg hidden"></div>
   </div>
 </div>
 
