@@ -1595,6 +1595,70 @@ html { scroll-behavior: smooth; }
   gap: var(--sp-4);
 }
 
+/* ── «كيف كانت تجربتك؟» ──
+   Sits under the result, after the student has seen the score. It asks
+   for one tap; the note and the send button only appear once a star is
+   chosen, so nobody is faced with an empty form. */
+.fb-card {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+}
+.fb-t { font-size: var(--fs-sm); font-weight: 700; color: var(--text-primary); }
+.fb-s { margin-top: 4px; font-size: var(--fs-2xs); color: var(--text-secondary); }
+.fb-stars {
+  display: flex; justify-content: center; gap: 6px;
+  margin-top: var(--sp-4);
+}
+.fb-star {
+  width: 44px; height: 44px;          /* a real tap target, not a glyph */
+  display: grid; place-items: center;
+  border-radius: var(--r-sm);
+  color: var(--n-300);
+  transition: transform var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.fb-star svg { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.fb-star.on { color: var(--accent-bright); }
+.fb-star:active { transform: scale(.88); }
+.fb-note {
+  width: 100%;
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-ar);
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  resize: vertical;
+}
+.fb-note:focus { outline: none; border-color: var(--primary-border); }
+.fb-send { margin-top: var(--sp-4); width: 100%; }
+.fb-msg { margin-top: var(--sp-4); font-size: var(--fs-2xs); color: var(--danger); }
+.fb-thanks {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+.fb-thanks b { color: var(--primary-deep); font-weight: 700; }
+.fb-edit {
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-base);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.fb-edit:hover { border-color: var(--primary-border); color: var(--primary-deep); }
+
 /* ───────────────────────────────────────────────────────────────────────
    SCREEN 4 · REVIEW
    ─────────────────────────────────────────────────────────────────────── */
@@ -2454,6 +2518,20 @@ html { scroll-behavior: smooth; }
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.02"/></svg>
           إعادة الاختبار
         </button>
+      </div>
+
+      <!-- تقييم التجربة — hidden until the database answers; see js/page/exam.js -->
+      <div class="fb-card hidden" id="fbCard">
+        <div class="fb-t">كيف كانت تجربتك؟</div>
+        <div class="fb-s">رأيك يحسّن التطبيق لمن بعدك</div>
+        <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="تقييم التجربة"></div>
+        <div id="fbForm" class="hidden">
+          <textarea id="fbNote" class="fb-note" rows="2" maxlength="1000"
+                    placeholder="ملاحظتك (اختياري)"></textarea>
+          <button type="button" class="btn btn-primary fb-send" id="fbSend">أرسل التقييم</button>
+        </div>
+        <div id="fbThanks" class="fb-thanks hidden"></div>
+        <div id="fbMsg" class="fb-msg hidden"></div>
       </div>
     </div>
   </div>

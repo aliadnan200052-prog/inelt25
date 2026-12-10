@@ -442,6 +442,7 @@ async function submitExam(auto) {
   document.getElementById('examPage').classList.add('hidden');
   document.getElementById('submitModal').classList.add('hidden');
   document.getElementById('resultsPage').classList.remove('hidden');
+  openFeedback();
 
   document.getElementById('resStudentName').textContent = sInfo.name;
   document.getElementById('resStudentMeta').textContent =
@@ -699,4 +700,98 @@ document.getElementById('questionCard')?.addEventListener('click', e => {
 document.getElementById('questionGrid')?.addEventListener('click', e => {
   const cell = e.target.closest('.grid-cell[data-q]');
   if (cell) goToQuestion(Number(cell.dataset.q));
+});
+
+/* ════════════════════════════════════════════
+   تقييم التجربة
+   ────────────────────────────────────────────
+   Asked once, on the results screen, after the student has seen the
+   score — the moment the experience is actually fresh. One row per
+   student in the database, so rating again edits the old one.
+
+   The whole card is optional: if backend/feedback.sql has not been run,
+   the API answers null and the card simply never appears. Nothing here
+   can stop a student seeing their result.
+════════════════════════════════════════════ */
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95z"/></svg>';
+
+let fbPicked = 0;
+
+function fbPaint(n) {
+  document.querySelectorAll('#fbStars .fb-star').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.v) <= n);
+    b.setAttribute('aria-checked', String(Number(b.dataset.v) === n));
+  });
+}
+
+function fbThanks(rating) {
+  document.getElementById('fbStars').classList.add('hidden');
+  document.getElementById('fbForm').classList.add('hidden');
+  document.getElementById('fbMsg').classList.add('hidden');
+  const t = document.getElementById('fbThanks');
+  t.innerHTML = 'شكراً لك — تقييمك <b>' + rating + ' من 5</b>' +
+                '<button type="button" class="fb-edit" id="fbEdit">عدّل</button>';
+  t.classList.remove('hidden');
+}
+
+function fbForm(rating, note) {
+  document.getElementById('fbThanks').classList.add('hidden');
+  document.getElementById('fbStars').classList.remove('hidden');
+  fbPicked = rating || 0;
+  fbPaint(fbPicked);
+  document.getElementById('fbNote').value = note || '';
+  document.getElementById('fbForm').classList.toggle('hidden', !fbPicked);
+}
+
+async function openFeedback() {
+  const card = document.getElementById('fbCard');
+  if (!card) return;
+  let mine;
+  try {
+    mine = await ExamAPI.myFeedback();
+  } catch (e) {
+    return;                      // not signed in, offline — just don't ask
+  }
+  if (mine === null) return;     // the SQL has not been run yet
+
+  const stars = document.getElementById('fbStars');
+  if (!stars.children.length) {
+    stars.innerHTML = [1, 2, 3, 4, 5].map(v =>
+      '<button type="button" class="fb-star" data-v="' + v + '" role="radio" ' +
+      'aria-checked="false" aria-label="' + v + ' من 5">' + STAR + '</button>').join('');
+  }
+  if (mine.rating) fbThanks(mine.rating); else fbForm(0, '');
+  card.classList.remove('hidden');
+}
+
+async function fbSend() {
+  if (!fbPicked) return;
+  const btn = document.getElementById('fbSend');
+  const msg = document.getElementById('fbMsg');
+  btn.disabled = true;
+  msg.classList.add('hidden');
+  try {
+    const r = await ExamAPI.submitFeedback(fbPicked, document.getElementById('fbNote').value);
+    if (r === null) { document.getElementById('fbCard').classList.add('hidden'); return; }
+    fbThanks(fbPicked);
+  } catch (e) {
+    msg.textContent = 'تعذّر إرسال التقييم. ' + (humanError(e) || 'حاول مرة أخرى.');
+    msg.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* One delegated listener: the stars and the «عدّل» button are redrawn,
+   so nothing here holds a reference to an element that goes away. */
+document.addEventListener('click', e => {
+  const star = e.target.closest('#fbStars .fb-star');
+  if (star) {
+    fbPicked = Number(star.dataset.v);
+    fbPaint(fbPicked);
+    document.getElementById('fbForm').classList.remove('hidden');
+    return;
+  }
+  if (e.target.closest('#fbSend')) return fbSend();
+  if (e.target.closest('#fbEdit')) return fbForm(fbPicked, document.getElementById('fbNote').value);
 });

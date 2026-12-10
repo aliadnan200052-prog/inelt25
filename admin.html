@@ -163,6 +163,46 @@ h1 {
 /* A note in place of a row of cards — spans the whole grid. */
 .grid-note { grid-column: 1 / -1; margin: 0; }
 
+/* ── What students wrote ───────────────────────────────────────────── */
+/* The star distribution lives inside its card; the written notes get
+   their own list, because one sentence from a student is worth more
+   than the average it moves by 0.01. */
+.fb-bars { margin-top: 9px; display: grid; gap: 3px; }
+.fb-bar { display: flex; align-items: center; gap: 7px; font-size: var(--fs-2xs); }
+.fb-bar i {
+  font-style: normal;
+  width: 1.2em;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.fb-bar u {
+  flex: 1; height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-high);
+  overflow: hidden;
+  text-decoration: none;
+}
+.fb-bar u b { display: block; height: 100%; background: var(--accent-bright); }
+.fb-bar s { text-decoration: none; color: var(--text-secondary); min-width: 2em; text-align: end; }
+
+#fbNotes { margin-bottom: var(--sp-7); }
+.fb-note-row {
+  display: flex; align-items: flex-start; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+.fb-note-stars { flex-shrink: 0; color: var(--accent-bright); letter-spacing: .1em; }
+.fb-note-text {
+  flex: 1;
+  direction: rtl; text-align: start;
+  font-size: var(--fs-xs); line-height: 1.8;
+  color: var(--text-primary);
+}
+.fb-note-at { flex-shrink: 0; font-size: var(--fs-2xs); color: var(--text-secondary); }
+
 /* One plain sentence under the user cards answering the only question
    worth asking of them: did everyone who signed up actually sit an exam? */
 #userGrid { margin-bottom: var(--sp-4); }
@@ -435,6 +475,10 @@ td { color: var(--text-primary); line-height: 1.7; }
 
   <div class="stats-head">Question bank <span>بنك الأسئلة</span></div>
   <div class="grid" id="statsGrid"></div>
+
+  <div class="stats-head">Experience rating <span>تقييم التجربة</span></div>
+  <div class="grid" id="fbGrid"></div>
+  <div id="fbNotes"></div>
 
   <section>
     <h2>Bulk import questions</h2>
