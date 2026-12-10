@@ -8,6 +8,7 @@ async function init() {
     document.getElementById('whoami').textContent = '';
     document.getElementById('app').style.display = 'block';
     loadUserStats();
+    loadFeedback();
     loadList();
     loadPassages();
   } catch (e) {
@@ -71,6 +72,64 @@ function verdict(users, took, never) {
   return '<b class="no">They do not match</b> — ' + took + ' of ' + users +
     ' users have sat an exam; ' + never + ' signed up and never started one. ' +
     '<span dir="rtl">' + never + ' سجّلوا دخولهم ولم يدخلوا الامتحان.</span>';
+}
+
+/* ── Experience rating ─────────────────────────────────────────────
+   The average alone hides everything interesting, so this shows the
+   star distribution beside it and then the notes students actually
+   wrote. No email or user id comes back from the database with them —
+   a rating, its text and its date, nothing more.
+
+   Like the user figures, it is deliberately outside init()'s try block:
+   a missing SQL function leaves a note here instead of locking the
+   dashboard. */
+async function loadFeedback() {
+  const g = document.getElementById('fbGrid');
+  const list = document.getElementById('fbNotes');
+  let f;
+  try {
+    f = await ExamAPI.adminFeedbackStats(20);
+  } catch (e) {
+    g.innerHTML = `<p class="muted grid-note">Ratings unavailable: ${escapeHtml(e.message)}</p>`;
+    return;
+  }
+  if (!f) {
+    g.innerHTML = '<p class="muted grid-note">Run <code>backend/feedback.sql</code> ' +
+      'once in the Supabase SQL editor to collect and show ratings here.</p>';
+    return;
+  }
+  if (!f.count) {
+    g.innerHTML = '<p class="muted grid-note">No ratings yet.</p>';
+    list.innerHTML = '';
+    return;
+  }
+
+  const dist = f.dist || {};
+  const top = Math.max(1, ...[1, 2, 3, 4, 5].map(n => Number(dist[n] || 0)));
+  const bars = [5, 4, 3, 2, 1].map(n => {
+    const v = Number(dist[n] || 0);
+    return `<div class="fb-bar"><i>${n}</i><u><b style="width:${(v / top) * 100}%"></b></u><s>${v}</s></div>`;
+  }).join('');
+
+  g.innerHTML =
+    `<div class="stat"><div class="n">${f.avg ?? '—'}</div>` +
+    `<div class="l">Average · المعدّل</div>` +
+    `<div class="s">out of 5</div></div>` +
+    `<div class="stat"><div class="n">${f.count}</div>` +
+    `<div class="l">Ratings · تقييمات</div>` +
+    `<div class="s">${f.notes_count} with a note</div></div>` +
+    `<div class="stat" style="grid-column:span 2"><div class="l">Distribution · التوزيع</div>` +
+    `<div class="fb-bars">${bars}</div></div>`;
+
+  const recent = Array.isArray(f.recent) ? f.recent : [];
+  list.innerHTML = recent.map(r => {
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const at = String(r.at || '').slice(0, 10);
+    return `<div class="fb-note-row">` +
+           `<span class="fb-note-stars">${stars}</span>` +
+           `<span class="fb-note-text">${escapeHtml(r.note || '')}</span>` +
+           `<span class="fb-note-at">${escapeHtml(at)}</span></div>`;
+  }).join('');
 }
 
 async function doImport() {

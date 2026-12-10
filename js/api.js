@@ -14,6 +14,11 @@ const ExamAPI = (() => {
     }
   }
 
+  /* PostgREST's answer when an .rpc() names a function the database does
+     not have. A feature whose SQL has not been run yet should go quiet,
+     not break the page it sits on. */
+  const MISSING_FN = /could not find the function|schema cache|does not exist/i;
+
   async function getSession() {
     const { data } = await client.auth.getSession();
     return data.session;
@@ -108,6 +113,35 @@ const ExamAPI = (() => {
         .eq("id", session.user.id)
         .single();
       if (error) throw error;
+      return data;
+    },
+
+    // ── Experience rating ─────────────────────────────────
+    // One row per student (the table's primary key is the user id), so
+    // rating again replaces the old one instead of stacking. The caller
+    // is read server-side from auth.uid(), so nobody can rate as someone
+    // else whatever the browser sends. Both answer null when the SQL
+    // functions are not in the database yet, so the results screen keeps
+    // working without them — see backend/feedback.sql.
+    async myFeedback() {
+      const { data, error } = await client.rpc("my_feedback");
+      if (error) {
+        if (MISSING_FN.test(error.message || "")) return null;
+        throw new ApiError(error.message);
+      }
+      if (data?.error) throw new ApiError(data.error);
+      return data;                       // { rating: 1..5 | null, note: string | null }
+    },
+    async submitFeedback(rating, note) {
+      const { data, error } = await client.rpc("submit_feedback", {
+        p_rating: rating,
+        p_note: note || null,
+      });
+      if (error) {
+        if (MISSING_FN.test(error.message || "")) return null;
+        throw new ApiError(error.message);
+      }
+      if (data?.error) throw new ApiError(data.error);
       return data;
     },
 
@@ -219,10 +253,19 @@ const ExamAPI = (() => {
     // practice and «المسار» never touch. Reads admin_user_stats(), which
     // backend/admin-user-stats.sql creates; answers null when that
     // function is not in the database yet so the dashboard still loads.
+    async adminFeedbackStats(limit = 20) {
+      const { data, error } = await client.rpc("admin_feedback_stats", { p_limit: limit });
+      if (error) {
+        if (MISSING_FN.test(error.message || "")) return null;
+        throw new ApiError(error.message);
+      }
+      if (data?.error) throw new ApiError(data.error);
+      return data;
+    },
     async adminUserStats() {
       const { data, error } = await client.rpc("admin_user_stats");
       if (error) {
-        if (/could not find the function|schema cache|does not exist/i.test(error.message || "")) return null;
+        if (MISSING_FN.test(error.message || "")) return null;
         throw new ApiError(error.message);
       }
       if (data?.error) throw new ApiError(data.error);
