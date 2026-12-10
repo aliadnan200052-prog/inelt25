@@ -705,17 +705,32 @@ document.getElementById('questionGrid')?.addEventListener('click', e => {
 /* ════════════════════════════════════════════
    تقييم التجربة
    ────────────────────────────────────────────
-   Asked once, on the results screen, after the student has seen the
-   score — the moment the experience is actually fresh. One row per
-   student in the database, so rating again edits the old one.
+   A sheet that rises a couple of seconds after the result, not a block
+   further down the page: on a 390×844 phone the score and its four stat
+   cards already fill 922px, so anything after them is a card nobody
+   answers.
 
-   The whole card is optional: if backend/feedback.sql has not been run,
-   the API answers null and the card simply never appears. Nothing here
-   can stop a student seeing their result.
+   Asked once. Rating it, or closing it, hides it for good on this
+   device; «قيّم تجربتك» under the result buttons brings it back for
+   anyone who closed it by mistake.
+
+   The whole thing is optional: if backend/feedback.sql has not been run
+   the API answers null and no sheet ever appears. Nothing here can stop
+   a student seeing their result.
 ════════════════════════════════════════════ */
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95z"/></svg>';
+const FB_HIDDEN = 'inelt.fb.hidden';
+const FB_DELAY = 2000;          // let the score land first
 
 let fbPicked = 0;
+let fbReady = false;            // the database answered and nothing is rated yet
+
+const fbDismissed = () => {
+  try { return localStorage.getItem(FB_HIDDEN) === '1'; } catch (e) { return false; }
+};
+const fbRemember = () => {
+  try { localStorage.setItem(FB_HIDDEN, '1'); } catch (e) {}
+};
 
 function fbPaint(n) {
   document.querySelectorAll('#fbStars .fb-star').forEach(b => {
@@ -724,35 +739,49 @@ function fbPaint(n) {
   });
 }
 
+function fbOpen() {
+  const w = document.getElementById('fbWrap');
+  if (!w) return;
+  w.classList.remove('hidden');
+  document.documentElement.classList.add('inst-open');   // the shared scroll lock
+  const x = document.getElementById('fbClose');
+  if (x && x.focus) x.focus();
+}
+
+function fbClose(remember) {
+  const w = document.getElementById('fbWrap');
+  if (!w || w.classList.contains('hidden')) return;
+  w.classList.add('hidden');
+  document.documentElement.classList.remove('inst-open');
+  if (remember) fbRemember();
+  // offer the way back only while there is still something to rate
+  const again = document.getElementById('fbReopen');
+  if (again) again.classList.toggle('hidden', !fbReady);
+}
+
 function fbThanks(rating) {
   document.getElementById('fbStars').classList.add('hidden');
   document.getElementById('fbForm').classList.add('hidden');
   document.getElementById('fbMsg').classList.add('hidden');
   const t = document.getElementById('fbThanks');
-  t.innerHTML = 'شكراً لك — تقييمك <b>' + rating + ' من 5</b>' +
-                '<button type="button" class="fb-edit" id="fbEdit">عدّل</button>';
+  t.textContent = 'شكراً لك — تقييمك ' + rating + ' من 5';
   t.classList.remove('hidden');
 }
 
-function fbForm(rating, note) {
-  document.getElementById('fbThanks').classList.add('hidden');
-  document.getElementById('fbStars').classList.remove('hidden');
-  fbPicked = rating || 0;
-  fbPaint(fbPicked);
-  document.getElementById('fbNote').value = note || '';
-  document.getElementById('fbForm').classList.toggle('hidden', !fbPicked);
-}
-
+/* Reads the student's current rating and, if there is none, raises the
+   sheet. Called once when the results screen appears. */
 async function openFeedback() {
-  const card = document.getElementById('fbCard');
-  if (!card) return;
+  const wrap = document.getElementById('fbWrap');
+  if (!wrap) return;
+
   let mine;
   try {
     mine = await ExamAPI.myFeedback();
   } catch (e) {
     return;                      // not signed in, offline — just don't ask
   }
-  if (mine === null) return;     // the SQL has not been run yet
+  if (mine === null) return;     // backend/feedback.sql has not been run
+  if (mine.rating) return;       // already rated: never ask again
 
   const stars = document.getElementById('fbStars');
   if (!stars.children.length) {
@@ -760,8 +789,13 @@ async function openFeedback() {
       '<button type="button" class="fb-star" data-v="' + v + '" role="radio" ' +
       'aria-checked="false" aria-label="' + v + ' من 5">' + STAR + '</button>').join('');
   }
-  if (mine.rating) fbThanks(mine.rating); else fbForm(0, '');
-  card.classList.remove('hidden');
+  fbReady = true;
+
+  if (fbDismissed()) {           // closed it before — offer, don't push
+    document.getElementById('fbReopen').classList.remove('hidden');
+    return;
+  }
+  setTimeout(() => { if (fbReady) fbOpen(); }, FB_DELAY);
 }
 
 async function fbSend() {
@@ -772,8 +806,12 @@ async function fbSend() {
   msg.classList.add('hidden');
   try {
     const r = await ExamAPI.submitFeedback(fbPicked, document.getElementById('fbNote').value);
-    if (r === null) { document.getElementById('fbCard').classList.add('hidden'); return; }
+    if (r === null) { fbReady = false; fbClose(false); return; }
+    fbReady = false;
+    fbRemember();
     fbThanks(fbPicked);
+    document.getElementById('fbReopen').classList.add('hidden');
+    setTimeout(() => fbClose(false), 1400);      // let the thank-you be read
   } catch (e) {
     msg.textContent = 'تعذّر إرسال التقييم. ' + (humanError(e) || 'حاول مرة أخرى.');
     msg.classList.remove('hidden');
@@ -782,8 +820,8 @@ async function fbSend() {
   }
 }
 
-/* One delegated listener: the stars and the «عدّل» button are redrawn,
-   so nothing here holds a reference to an element that goes away. */
+/* One delegated listener: the stars are drawn on demand, so nothing here
+   holds a reference to an element that goes away. */
 document.addEventListener('click', e => {
   const star = e.target.closest('#fbStars .fb-star');
   if (star) {
@@ -793,5 +831,13 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('#fbSend')) return fbSend();
-  if (e.target.closest('#fbEdit')) return fbForm(fbPicked, document.getElementById('fbNote').value);
+  if (e.target.closest('#fbReopen')) {
+    document.getElementById('fbReopen').classList.add('hidden');
+    return fbOpen();
+  }
+  if (e.target.closest('[data-fb-close]')) return fbClose(true);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fbClose(true);
 });
